@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Recrutamento Fase 1 — Facilita Cell</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Barlow',sans-serif;background:#F5F5F0;min-height:100vh}
+input,select,textarea,button{font-family:'Barlow',sans-serif}
+a{text-decoration:none}
+.btn{display:inline-block;padding:12px 28px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;border:none;transition:all .15s}
+.btn-primary{background:#FF6B00;color:#fff}
+.btn-primary:hover{background:#CC5500}
+.btn-secondary{background:transparent;color:#FF6B00;border:2px solid #FF6B00}
+.btn-secondary:hover{background:#FFF3E8}
+.btn-full{width:100%;text-align:center}
+.btn-green{background:#3A6B0A;color:#fff;border:none}
+.btn-red{background:#A32D2D;color:#fff;border:none}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:#666;margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase}
+.form-control{width:100%;padding:11px 14px;border:1.5px solid #E8E8E0;border-radius:8px;font-size:15px;color:#1A1A1A;background:#fff;transition:border-color .15s;font-family:'Barlow',sans-serif}
+.form-control:focus{outline:none;border-color:#FF6B00}
+.card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:12px}
+.tag{padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;display:inline-block}
+.tag-ok{background:#E8F5E0;color:#3A6B0A}
+.tag-no{background:#FDEAEA;color:#A32D2D}
+.tag-pend{background:#FFF3E0;color:#884F0B}
+.radio-group{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.radio-opt{padding:10px 18px;border:1.5px solid #E8E8E0;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;background:#fff;transition:all .15s}
+.radio-opt.sel{border-color:#FF6B00;background:#FFF3E8;color:#FF6B00}
+.err{color:#A32D2D;font-size:12px;margin-top:4px}
+.step-bar{display:flex;gap:8px;margin-bottom:24px}
+.step-dot{width:8px;height:8px;border-radius:50%;background:#E8E8E0;transition:all .2s}
+.step-dot.active{background:#FF6B00;width:24px;border-radius:4px}
+.step-dot.done{background:#FF6B00;opacity:.4}
+#app{min-height:100vh}
+.page{display:none}
+.page.active{display:block}
+.header{background:#FF6B00;padding:0 24px}
+.header-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;color:#fff;letter-spacing:1px;line-height:1.1}
+.logo-sub{font-size:10px;color:rgba(255,255,255,.8);font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.header-btn{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
+.container{max-width:640px;margin:0 auto;padding:32px 16px}
+.container-lg{max-width:900px;margin:0 auto;padding:32px 16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-day-name{text-align:center;font-size:11px;font-weight:700;color:#666;padding:4px 0}
+.cal-day{padding:8px 0;text-align:center;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid transparent;background:#fff;transition:all .12s;position:relative;min-height:40px}
+.cal-day:hover:not(.disabled):not(.selected){background:#FFF3E8}
+.cal-day.selected{background:#FF6B00;color:#fff;font-weight:700;border-color:#FF6B00}
+.cal-day.disabled{color:#ccc;cursor:not-allowed;background:transparent}
+.cal-day.has-dot::after{content:'';display:block;width:4px;height:4px;border-radius:2px;background:#FF6B00;margin:2px auto 0;opacity:.5}
+.cal-day.selected.has-dot::after{background:#fff}
+.time-btn{padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid #E8E8E0;background:#fff;transition:all .12s}
+.time-btn:hover:not(.booked){background:#FFF3E8;border-color:#FF6B00}
+.time-btn.selected{background:#FF6B00;color:#fff;border-color:#FF6B00}
+.time-btn.booked{color:#ccc;text-decoration:line-through;cursor:not-allowed;background:#F5F5F0}
+.time-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.upload-area{border:2px dashed #E8E8E0;border-radius:10px;padding:24px 20px;text-align:center;background:#fff;cursor:pointer;transition:all .2s}
+.upload-area:hover,.upload-area.drag{border-color:#FF6B00;background:#FFF3E8}
+.upload-area.done{border-color:#3A6B0A;background:#F0FFF4}
+.msg-box{padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13px;font-weight:600}
+.msg-ok{background:#E8F5E0;color:#3A6B0A}
+.msg-err{background:#FDEAEA;color:#A32D2D}
+.avatar{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#FFF3E8;color:#FF6B00;font-weight:800;flex-shrink:0}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tab-btn{padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:1.5px solid #E8E8E0;background:#fff;color:#1A1A1A;transition:all .12s}
+.tab-btn.active{background:#FF6B00;color:#fff;border-color:#FF6B00}
+.stat-box{background:#fff;border-radius:10px;padding:10px 16px;text-align:center;min-width:70px}
+.stat-num{font-size:22px;font-weight:800}
+.stat-lbl{font-size:11px;color:#666;font-weight:600}
+.profile-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #E8E8E0;font-size:13px}
+.profile-row:last-child{border-bottom:none}
+.divider{border-top:1px solid #E8E8E0;margin:20px 0;padding-top:20px}
+.info-block{background:#F5F5F0;border-radius:8px;padding:10px 14px}
+.info-lbl{font-size:11px;font-weight:700;color:#666;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+.info-val{font-size:13px;font-weight:500;color:#1A1A1A}
+.candidate-row{display:flex;align-items:center;gap:14px;cursor:pointer}
+.candidate-row .avatar{width:44px;height:44px;font-size:14px}
+.hint-box{padding:12px 16px;background:#FFF3E8;border-radius:10px;border:1px solid rgba(255,107,0,.2);margin-top:12px;font-size:14px;font-weight:600;color:#CC5500}
+.back-btn{background:none;border:none;color:#FF6B00;font-weight:600;font-size:14px;cursor:pointer;margin-bottom:16px;padding:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cal-day.blocked-admin{background:#FDEAEA;color:#A32D2D;cursor:not-allowed;border:1.5px dashed #A32D2D;opacity:.7}
+.cal-day.blocked-admin:hover{background:#FDEAEA}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.open{display:flex}
+.modal-box{background:#fff;border-radius:20px;padding:28px;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;box-shadow:0 8px 40px rgba(0,0,0,.18)}
+.modal-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:#1A1A1A;margin-bottom:4px}
+.ai-bubble{background:#F5F5F0;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.6;color:#1A1A1A;white-space:pre-wrap;margin-bottom:12px;min-height:80px}
+.ai-bubble.loading{color:#aaa;font-style:italic}
+.chip{display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid #E8E8E0;background:#fff;margin:3px;transition:all .12s}
+.chip:hover{border-color:#FF6B00;background:#FFF3E8;color:#FF6B00}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
+      <div>
+        <div class="logo-name">FACILITA CELL</div>
+        <div class="logo-sub">Recrutamento Fase 1</div>
+      </div>
+    </div>
+    <button class="header-btn" id="navBtn" onclick="toggleNav()">Admin</button>
+  </div>
+</div>
+
+<!-- AVISO DO ADMIN -->
+<div id="noticeBanner" style="display:none;background:#FFF3CD;border-bottom:2px solid #FF6B00;padding:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+  <div style="display:flex;align-items:center;gap:10px">
+    <span style="font-size:20px">📢</span>
+    <div>
+      <span style="font-weight:700;font-size:14px;color:#7A4000" id="noticeText"></span>
+      <span style="font-size:12px;color:#9A5500;margin-left:8px" id="noticeExpiry"></span>
+    </div>
+  </div>
+  <button onclick="document.getElementById('noticeBanner').style.display='none'" style="background:none;border:none;font-size:18px;cursor:pointer;color:#7A4000;padding:0 4px">✕</button>
+</div>
+
+<div id="app">
+<div class="page active" id="pageCandidato">
+
+  <div class="container">
+    <div style="margin-bottom:24px">
+      <h1 id="stepTitle" style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:#1A1A1A">Dados Pessoais</h1>
+      <p id="stepSub" style="color:#666;font-size:14px;margin-top:4px">Passo 1 de 7</p>
+    </div>
+    <div class="step-bar">
+      <div class="step-dot active" id="dot0"></div>
+      <div class="step-dot" id="dot1"></div>
+      <div class="step-dot" id="dot2"></div>
+      <div class="step-dot" id="dot3"></div>
+      <div class="step-dot" id="dot4"></div>
+      <div class="step-dot" id="dot5"></div>
+    </div>
+
+    <!-- Step 0 -->
+    <div class="card" id="step0">
+      <div class="form-group">
+        <label>Nome completo</label>
+        <input class="form-control" id="f_name" placeholder="Seu nome completo" autocomplete="name"/>
+        <div class="err" id="e_name" style="display:none">Obrigatório</div>
+      </div>
+      <div class="grid2">
+        <div class="form-group">
+          <label>Telefone / WhatsApp</label>
+          <input class="form-control" id="f_phone" placeholder="(00) 00000-0000" inputmode="numeric" autocomplete="tel" oninput="maskPhone(this)"/>
+          <div class="err" id="e_phone" style="display:none">Obrigatório</div>
+        </div>
+        <div class="form-group">
+          <label>CPF</label>
+          <input class="form-control" id="f_cpf" placeholder="000.000.000-00" inputmode="numeric" oninput="maskCPF(this)"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input class="form-control" id="f_email" type="email" placeholder="seu@email.com" autocomplete="email"/>
+        <div class="err" id="e_email" style="display:none">Obrigatório</div>
+      </div>
+      <div class="form-group">
+        <label>Currículo (opcional)</label>
+        <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)">
+          <input type="file" id="fileInput" accept=".pdf,.doc,.docx" style="display:none" onchange="handleFile(this.files[0])"/>
+          <div id="uploadContent">
+            <div style="width:48px;height:48px;border-radius:12px;background:#FFF3E8;display:flex;align-items:center;justify-content:center;margin:0 auto 12px">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            </div>
+            <div style="font-weight:600;color:#1A1A1A;font-size:14px">Arraste ou clique para anexar currículo</div>
+            <div style="font-size:12px;color:#666;margin-top:4px">PDF, DOC ou DOCX</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end">
+        <button class="btn btn-primary" onclick="nextStep(0)">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- Passo 2: Dados Complementares -->
+    <div class="card" id="stepA" style="display:none">
+      <div class="grid2">
+        <div class="form-group">
+          <label>Estado civil</label>
+          <select class="form-control" id="f_civil">
+            <option value="">Selecione...</option>
+            <option>Solteiro(a)</option><option>Casado(a)</option>
+            <option>Divorciado(a)</option><option>Viúvo(a)</option><option>União estável</option>
+          </select>
+          <div class="err" id="e_civil" style="display:none">Obrigatório</div>
+        </div>
+        <div class="form-group">
+          <label>Tem filhos?</label>
+          <select class="form-control" id="f_filhos">
+            <option value="">Selecione...</option>
+            <option>Não</option><option>Sim, 1 filho</option>
+            <option>Sim, 2 filhos</option><option>Sim, 3 ou mais</option>
+          </select>
+          <div class="err" id="e_filhos" style="display:none">Obrigatório</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Mora com quem?</label>
+        <input class="form-control" id="f_moraCom" placeholder="Ex: pais, sozinho(a), esposa/marido..."/>
+        <div class="err" id="e_moraCom" style="display:none">Obrigatório</div>
+      </div>
+      <div class="form-group">
+        <label>Endereço completo</label>
+        <input class="form-control" id="f_endereco" placeholder="Rua, número, bairro, cidade"/>
+        <div class="err" id="e_endereco" style="display:none">Obrigatório</div>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <button class="btn btn-secondary" onclick="goStep('stepA','back')">← Voltar</button>
+        <button class="btn btn-primary" onclick="nextStep('A')">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="card" id="step1" style="display:none">
+      <p style="color:#666;font-size:14px;margin-bottom:20px">Informe um contato próximo (mãe, esposa, marido, etc)</p>
+      <div class="form-group">
+        <label>Nome do contato</label>
+        <input class="form-control" id="f_cname" placeholder="Nome completo"/>
+        <div class="err" id="e_cname" style="display:none">Obrigatório</div>
+      </div>
+      <div class="form-group">
+        <label>Grau de parentesco</label>
+        <select class="form-control" id="f_crel">
+          <option value="">Selecione...</option>
+          <option>Mãe</option><option>Pai</option><option>Esposa</option>
+          <option>Esposo/Marido</option><option>Irmão(ã)</option><option>Filho(a)</option><option>Outro</option>
+        </select>
+        <div class="err" id="e_crel" style="display:none">Obrigatório</div>
+      </div>
+      <div class="form-group">
+        <label>Telefone do contato</label>
+        <input class="form-control" id="f_cphone" placeholder="(00) 00000-0000" inputmode="numeric" oninput="maskPhone(this)"/>
+        <div class="err" id="e_cphone" style="display:none">Obrigatório</div>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <button class="btn btn-secondary" onclick="prevStep(1)">← Voltar</button>
+        <button class="btn btn-primary" onclick="nextStep(1)">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="card" id="step2" style="display:none">
+      <div class="form-group">
+        <label>Gosta de atendimento ao público?</label>
+        <div class="radio-group">
+          <div class="radio-opt" onclick="selectQ('q1','Sim',this)">Sim</div>
+          <div class="radio-opt" onclick="selectQ('q1','Não',this)">Não</div>
+        </div>
+        <div class="err" id="e_q1" style="display:none">Responda esta pergunta</div>
+      </div>
+      <div class="form-group">
+        <label>Disponibilidade para trabalhar de imediato?</label>
+        <div class="radio-group">
+          <div class="radio-opt" onclick="selectQ('q2','Sim',this)">Sim</div>
+          <div class="radio-opt" onclick="selectQ('q2','Não',this)">Não</div>
+        </div>
+        <div class="err" id="e_q2" style="display:none">Responda esta pergunta</div>
+      </div>
+      <div class="form-group">
+        <label>Disponibilidade para trabalhar aos sábados?</label>
+        <div class="radio-group">
+          <div class="radio-opt" onclick="selectQ('q3','Sim',this)">Sim</div>
+          <div class="radio-opt" onclick="selectQ('q3','Não',this)">Não</div>
+        </div>
+        <div class="err" id="e_q3" style="display:none">Responda esta pergunta</div>
+      </div>
+      <div class="form-group">
+        <label>Gosta de trabalhar em equipe?</label>
+        <div class="radio-group">
+          <div class="radio-opt" onclick="selectQ('q4','Sim',this)">Sim</div>
+          <div class="radio-opt" onclick="selectQ('q4','Não',this)">Não</div>
+        </div>
+        <div class="err" id="e_q4" style="display:none">Responda esta pergunta</div>
+      </div>
+      <div class="form-group">
+        <label>Tem disponibilidade para trabalhar em horário de almoço?</label>
+        <div class="radio-group">
+          <div class="radio-opt" onclick="selectQ('q5','Sim',this)">Sim</div>
+          <div class="radio-opt" onclick="selectQ('q5','Não',this)">Não</div>
+        </div>
+        <div class="err" id="e_q5" style="display:none">Responda esta pergunta</div>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <button class="btn btn-secondary" onclick="prevStep(2)">← Voltar</button>
+        <button class="btn btn-primary" onclick="nextStep(2)">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- Passo 5: Experiências -->
+    <div class="card" id="stepB" style="display:none">
+      <div class="form-group">
+        <label>Experiências anteriores</label>
+        <textarea class="form-control" id="f_expAnterior" rows="3" placeholder="Descreva suas experiências profissionais anteriores..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Tem experiência com vendas?</label>
+        <div class="radio-group">
+          <div class="radio-opt" onclick="selectQ('expVendas','Sim',this);document.getElementById('expVendasDetalhe').style.display='block'">Sim</div>
+          <div class="radio-opt" onclick="selectQ('expVendas','Não',this);document.getElementById('expVendasDetalhe').style.display='none'">Não</div>
+        </div>
+        <div id="expVendasDetalhe" style="display:none;margin-top:10px">
+          <input class="form-control" id="f_expVendasDesc" placeholder="Descreva sua experiência com vendas..."/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Pretensão salarial</label>
+        <input class="form-control" id="f_salario" placeholder="Ex: R$ 1.500,00"/>
+        <div class="err" id="e_salario" style="display:none">Obrigatório</div>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <button class="btn btn-secondary" onclick="goStep('stepB','back')">← Voltar</button>
+        <button class="btn btn-primary" onclick="nextStep('B')">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- Passo 6: Avaliação Comportamental -->
+    <div class="card" id="stepC" style="display:none">
+      <p style="color:#666;font-size:13px;margin-bottom:20px">Avalie-se de 1 (fraco) a 5 (ótimo) em cada item:</p>
+      <div class="form-group">
+        <label>Pontualidade</label>
+        <div class="radio-group">
+          <div class="radio-opt" onclick="selectQ('pont','1',this)">1</div>
+          <div class="radio-opt" onclick="selectQ('pont','2',this)">2</div>
+          <div class="radio-opt" onclick="selectQ('pont','3',this)">3</div>
+          <div class="radio-opt" onclick="selectQ('pont','4',this)">4</div>
+          <div class="radio-opt" onclick="selectQ('pont','5',this)">5</div>
+        </div>
+        <div class="err" id="e_pont" style="display:none">Avalie este item</div>
+      </div>
+      <div class="form-group">
+        <label>Dinâmica com vendas</label>
+        <div class="radio-group">
+          <div class="radio-opt" onclick="selectQ('dinamica','1',this)">1</div>
+          <div class="radio-opt" onclick="selectQ('dinamica','2',this)">2</div>
+          <div class="radio-opt" onclick="selectQ('dinamica','3',this)">3</div>
+          <div class="radio-opt" onclick="selectQ('dinamica','4',this)">4</div>
+          <div class="radio-opt" onclick="selectQ('dinamica','5',this)">5</div>
+        </div>
+        <div class="err" id="e_dinamica" style="display:none">Avalie este item</div>
+      </div>
+      <div class="form-group">
+        <label>Proatividade</label>
+        <div class="radio-group">
+          <div class="radio-opt" onclick="selectQ('proativ','1',this)">1</div>
+          <div class="radio-opt" onclick="selectQ('proativ','2',this)">2</div>
+          <div class="radio-opt" onclick="selectQ('proativ','3',this)">3</div>
+          <div class="radio-opt" onclick="selectQ('proativ','4',this)">4</div>
+          <div class="radio-opt" onclick="selectQ('proativ','5',this)">5</div>
+        </div>
+        <div class="err" id="e_proativ" style="display:none">Avalie este item</div>
+      </div>
+      <div class="form-group">
+        <label>Organização</label>
+        <div class="radio-group">
+          <div class="radio-opt" onclick="selectQ('organ','1',this)">1</div>
+          <div class="radio-opt" onclick="selectQ('organ','2',this)">2</div>
+          <div class="radio-opt" onclick="selectQ('organ','3',this)">3</div>
+          <div class="radio-opt" onclick="selectQ('organ','4',this)">4</div>
+          <div class="radio-opt" onclick="selectQ('organ','5',this)">5</div>
+        </div>
+        <div class="err" id="e_organ" style="display:none">Avalie este item</div>
+      </div>
+      <div class="form-group">
+        <label>Onde você se vê daqui 5 anos?</label>
+        <textarea class="form-control" id="f_5anos" rows="2" placeholder="Descreva seus objetivos futuros..."></textarea>
+        <div class="err" id="e_5anos" style="display:none">Obrigatório</div>
+      </div>
+      <div class="form-group">
+        <label>Cite 3 pontos fortes</label>
+        <textarea class="form-control" id="f_pontosFortes" rows="2" placeholder="Ex: comunicativo, dedicado, organizado..."></textarea>
+        <div class="err" id="e_pontosFortes" style="display:none">Obrigatório</div>
+      </div>
+      <div class="form-group">
+        <label>Cite 3 pontos fracos</label>
+        <textarea class="form-control" id="f_pontosFracos" rows="2" placeholder="Ex: impaciente, perfeccionista, tímido..."></textarea>
+        <div class="err" id="e_pontosFracos" style="display:none">Obrigatório</div>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <button class="btn btn-secondary" onclick="goStep('stepC','back')">← Voltar</button>
+        <button class="btn btn-primary" onclick="nextStep('C')">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="card" id="step3" style="display:none">
+      <p style="color:#666;font-size:14px;margin-bottom:20px">Escolha a data e horário da sua entrevista presencial na loja.</p>
+      <div id="calendarWrap"></div>
+      <div class="err" id="e_interview" style="display:none;margin-top:8px">Escolha uma data e horário</div>
+      <div id="selectedHint" style="display:none" class="hint-box"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:20px">
+        <button class="btn btn-secondary" onclick="prevStep(3)">← Voltar</button>
+        <button class="btn btn-primary" onclick="submitForm()">Finalizar ✓</button>
+      </div>
+    </div>
+
+    <!-- Step 4 (sucesso) -->
+    <div class="card" id="step4" style="display:none;text-align:center;padding:32px">
+      <div style="width:72px;height:72px;border-radius:50%;background:#E8F5E0;display:flex;align-items:center;justify-content:center;margin:0 auto 20px">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#3A6B0A" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;margin-bottom:8px">Cadastro realizado!</h2>
+      <p id="successMsg" style="color:#666;font-size:14px;line-height:1.6;margin-bottom:20px"></p>
+      <a id="waLink" href="#" target="_blank" class="btn btn-primary btn-full" style="margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+        Enviar confirmação via WhatsApp
+      </a>
+      <button class="btn btn-secondary btn-full" style="margin-bottom:12px" onclick="printCurriculo()">🖨️ Imprimir ficha de inscrição</button>
+      <button class="btn btn-secondary btn-full" onclick="resetForm()">Nova inscrição</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PÁGINA ADMIN LOGIN ============ -->
+<div class="page" id="pageLogin">
+  <div style="max-width:400px;margin:60px auto;padding:0 16px">
+    <div class="card" style="text-align:center">
+      <div style="width:56px;height:56px;border-radius:50%;background:#FFF3E8;display:flex;align-items:center;justify-content:center;margin:0 auto 16px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:#1A1A1A;margin-bottom:4px">Área Administrativa</h2>
+      <p style="color:#666;font-size:14px;margin-bottom:24px">Digite a senha para acessar</p>
+      <input class="form-control" type="password" id="loginPass" placeholder="Senha" style="text-align:center;margin-bottom:12px" onkeydown="if(event.key==='Enter')doLogin()"/>
+      <div class="err" id="loginErr" style="display:none;margin-bottom:12px">Senha incorreta</div>
+      <button class="btn btn-primary btn-full" onclick="doLogin()">Entrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PÁGINA ADMIN PAINEL ============ -->
+<div class="page" id="pageAdmin">
+  <div class="container-lg">
+    <!-- Topo -->
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;flex-wrap:wrap;gap:16px">
+      <div>
+        <h1 style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:#1A1A1A">Painel Administrativo</h1>
+        <p style="color:#666;font-size:14px;margin-top:4px">FACILITA CELL — Recrutamento Fase 1</p>
+      </div>
+      <div style="display:flex;gap:12px" id="statsBar"></div>
+    </div>
+    <!-- Abas -->
+    <div class="tabs" style="flex-wrap:wrap">
+      <button class="tab-btn active" id="tabCalBtn" onclick="switchTab('cal')">📅 Calendário</button>
+      <button class="tab-btn" id="tabCandBtn" onclick="switchTab('cand')">👥 Candidatos</button>
+      <button class="tab-btn" id="tabAvisosBtn" onclick="switchTab('avisos')">📢 Avisos</button>
+      <button class="tab-btn" id="tabPassBtn" onclick="switchTab('pass')">🔑 Senha</button>
+    </div>
+    <!-- Calendário -->
+    <div id="tabCal">
+      <div class="card" id="adminCalWrap"></div>
+    </div>
+    <!-- Candidatos -->
+    <div id="tabCand" style="display:none">
+      <div style="margin-bottom:12px;display:flex;gap:10px;align-items:center">
+        <input class="form-control" id="candSearch" placeholder="🔍 Buscar por nome, telefone ou status..." oninput="renderCandList()" style="flex:1"/>
+        <select class="form-control" id="candFilter" onchange="renderCandList()" style="width:auto;min-width:140px">
+          <option value="">Todos os status</option>
+          <option value="pending">⏳ Pendente</option>
+          <option value="approved">✓ Aprovado</option>
+          <option value="rejected">✗ Reprovado</option>
+        </select>
+      </div>
+      <div id="candList"></div>
+      <div id="candDetail" style="display:none"></div>
+    </div>
+    <!-- Avisos -->
+    <div id="tabAvisos" style="display:none">
+      <div style="max-width:680px">
+        <!-- Card 1: Banner de aviso -->
+        <div class="card" style="margin-bottom:16px">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #E8E8E0">
+            <div style="width:44px;height:44px;border-radius:50%;background:#FFF3E8;display:flex;align-items:center;justify-content:center;font-size:20px">📢</div>
+            <div>
+              <div style="font-weight:700;font-size:16px;color:#1A1A1A">Banner de Aviso para Candidatos</div>
+              <div style="font-size:13px;color:#666">Mensagem exibida no topo da página de inscrição</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Mensagem do aviso</label>
+            <textarea class="form-control" id="av_texto" rows="3" placeholder="Ex: ⚠️ Inscrições abertas! Garanta seu horário de entrevista."></textarea>
+          </div>
+          <div class="grid2">
+            <div class="form-group">
+              <label>Início das inscrições</label>
+              <input class="form-control" type="date" id="av_inicio"/>
+            </div>
+            <div class="form-group">
+              <label>Encerramento das inscrições</label>
+              <input class="form-control" type="date" id="av_fim"/>
+            </div>
+          </div>
+          <div id="avPreview" style="display:none;margin-bottom:16px;background:#FFF3CD;border:2px solid #FF6B00;border-radius:10px;padding:12px 16px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:18px">📢</span>
+              <div>
+                <span style="font-weight:700;font-size:13px;color:#7A4000" id="avPreviewText"></span>
+                <span style="font-size:11px;color:#9A5500;margin-left:6px" id="avPreviewExpiry"></span>
+              </div>
+            </div>
+          </div>
+          <div id="avMsg" style="display:none" class="msg-box"></div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-secondary" onclick="previewAviso()">👁 Pré-visualizar</button>
+            <button class="btn btn-primary" onclick="salvarAviso()">💾 Salvar aviso</button>
+            <button class="btn btn-red" style="margin-left:auto;padding:12px 18px;font-size:13px" onclick="limparAviso()">🗑 Remover aviso</button>
+          </div>
+        </div>
+
+        <!-- Card 2: Dias bloqueados no calendário -->
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #E8E8E0">
+            <div style="width:44px;height:44px;border-radius:50%;background:#FDEAEA;display:flex;align-items:center;justify-content:center;font-size:20px">🚫</div>
+            <div>
+              <div style="font-weight:700;font-size:16px;color:#1A1A1A">Dias Bloqueados no Calendário</div>
+              <div style="font-size:13px;color:#666">Clique nos dias para bloquear/desbloquear para os candidatos</div>
+            </div>
+          </div>
+
+          <!-- Mini-calendário de bloqueio -->
+          <div id="blockCalWrap"></div>
+
+          <div style="margin-top:14px">
+            <div style="font-size:12px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Dias bloqueados atualmente</div>
+            <div id="blockedList" style="display:flex;flex-wrap:wrap;gap:6px;min-height:32px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Senha -->
+    <div id="tabPass" style="display:none">
+      <div style="max-width:440px">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid #E8E8E0">
+            <div style="width:44px;height:44px;border-radius:50%;background:#FFF3E8;display:flex;align-items:center;justify-content:center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:16px;color:#1A1A1A">Alterar senha de acesso</div>
+              <div style="font-size:13px;color:#666">A nova senha será usada no próximo login</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Nova senha</label>
+            <input class="form-control" type="password" id="newPass1" placeholder="Digite a nova senha"/>
+          </div>
+          <div class="form-group">
+            <label>Confirmar nova senha</label>
+            <input class="form-control" type="password" id="newPass2" placeholder="Repita a nova senha" onkeydown="if(event.key==='Enter')savePass()"/>
+          </div>
+          <div id="passMsg" style="display:none" class="msg-box"></div>
+          <button class="btn btn-primary btn-full" onclick="savePass()">Salvar nova senha</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL IA WHATSAPP ══════════════════════════════════ -->
+<div class="modal-overlay" id="aiModal" onclick="if(event.target===this)closeAiModal()">
+  <div class="modal-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+      <div>
+        <div class="modal-title">🤖 IA — Mensagem WhatsApp</div>
+        <div style="font-size:13px;color:#666;margin-top:2px" id="aiModalSub">Gerando mensagem personalizada...</div>
+      </div>
+      <button onclick="closeAiModal()" style="background:none;border:none;font-size:22px;cursor:pointer;color:#666;line-height:1">✕</button>
+    </div>
+
+    <!-- Seletor de tipo de mensagem -->
+    <div style="margin-bottom:14px">
+      <div style="font-size:12px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Tipo de mensagem</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <button class="chip" onclick="setAiType('confirmacao')">✅ Confirmação inscrição</button>
+        <button class="chip" onclick="setAiType('lembrete')">⏰ Lembrete entrevista</button>
+        <button class="chip" onclick="setAiType('aprovacao')">🎉 Aprovação</button>
+        <button class="chip" onclick="setAiType('reprovacao')">😔 Reprovação</button>
+        <button class="chip" onclick="setAiType('reagendamento')">📅 Reagendamento</button>
+        <button class="chip" onclick="setAiType('personalizada')">✏️ Personalizada</button>
+      </div>
+    </div>
+
+    <!-- Campo de instrução personalizada -->
+    <div id="aiCustomWrap" style="display:none;margin-bottom:12px">
+      <div style="font-size:12px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Instrução para a IA</div>
+      <textarea class="form-control" id="aiCustomPrompt" rows="2" placeholder="Ex: Pergunte se o candidato precisa de transporte, mencione que a loja fica no centro..."></textarea>
+    </div>
+
+    <button class="btn btn-primary btn-full" id="aiGenBtn" onclick="generateAiMsg()" style="margin-bottom:14px">✨ Gerar mensagem com IA</button>
+
+    <!-- Resultado -->
+    <div id="aiResultWrap" style="display:none">
+      <div style="font-size:12px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Mensagem gerada</div>
+      <div class="ai-bubble" id="aiResult"></div>
+      <textarea class="form-control" id="aiEditBox" rows="5" placeholder="Edite a mensagem antes de enviar..." style="margin-bottom:12px"></textarea>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-primary" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px" onclick="sendAiWA()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+          Enviar via WhatsApp
+        </button>
+        <button class="btn btn-secondary" onclick="generateAiMsg()">🔄 Regerar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- #app -->
+
+<script>
+// ── ESTADO ──────────────────────────────────────────────
+const SK='facilita_candidates', LK='facilita_slots', PK='facilita_pass';
+const AK='facilita_aviso', BK='facilita_blocked';
+const GS_URL='https://script.google.com/macros/s/AKfycbwhTkXl4wWkrk7LwrvNoJc_4FIJ_CSCREl00vt7FiCQlwn_QDfOyMc9jCRCZ39Gm7HeHg/exec';
+const TIME_SLOTS=["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30"];
+const getPass=()=>localStorage.getItem(PK)||'facilita2024';
+const getCands=()=>{try{return JSON.parse(localStorage.getItem(SK)||'[]');}catch(e){return[];}};
+const getSlots=()=>{try{return JSON.parse(localStorage.getItem(LK)||'{}');}catch(e){return{};}};
+const getAviso=()=>{try{return JSON.parse(localStorage.getItem(AK)||'null');}catch(e){return null;}};
+const getBlocked=()=>{try{return JSON.parse(localStorage.getItem(BK)||'[]');}catch(e){return[];}};
+
+// Envia candidato ao Google Sheets
+async function saveToSheets(candidate){
+  const resumeStr=candidate.resume?candidate.resume.name+' ('+Math.round(candidate.resume.size/1024)+' KB)':'—';
+  const payload={
+    id:String(candidate.id),
+    nome:candidate.name,
+    telefone:candidate.phone,
+    email:candidate.email||'',
+    cpf:candidate.cpf||'',
+    estadoCivil:candidate.civil||'',
+    filhos:candidate.filhos||'',
+    moraCom:candidate.moraCom||'',
+    endereco:candidate.endereco||'',
+    contatoNome:candidate.contactName,
+    contatoParentesco:candidate.contactRelation,
+    contatoTelefone:candidate.contactPhone,
+    q1:candidate.q1, q2:candidate.q2, q3:candidate.q3, q4:candidate.q4, q5:candidate.q5||'',
+    expAnterior:candidate.expAnterior||'',
+    expVendas:candidate.expVendas||'',
+    expVendasDesc:candidate.expVendasDesc||'',
+    salario:candidate.salario||'',
+    pont:candidate.pont||'', dinamica:candidate.dinamica||'',
+    proativ:candidate.proativ||'', organ:candidate.organ||'',
+    cincoAnos:candidate.cincoAnos||'',
+    pontosFortes:candidate.pontosFortes||'',
+    pontosFracos:candidate.pontosFracos||'',
+    entrevistaData:candidate.interview.date.split('-').reverse().join('/'),
+    entrevistaHora:candidate.interview.time,
+    curriculo:resumeStr,
+    status:'Pendente',
+    criadoEm:new Date().toLocaleString('pt-BR')
+  };
+  const resp=await fetch(GS_URL,{method:'POST',body:JSON.stringify(payload)});
+  const json=await resp.json();
+  if(!json.ok) throw new Error(json.erro||'Erro desconhecido');
+}
+
+// Carrega candidatos do Google Sheets
+async function loadCandsFromSheets(){
+  const resp=await fetch(GS_URL);
+  const json=await resp.json();
+  if(!json.ok) throw new Error(json.erro||'Erro ao carregar');
+  return json.data.map(r=>{
+    // Trata data — pode vir como string "09/04/2026" ou como objeto Date do Sheets
+    var rawDate=r['Entrevista Data'];
+    var dateStr='';
+    if(rawDate){
+      if(typeof rawDate==='string' && rawDate.includes('/')){
+        // formato dd/mm/yyyy -> yyyy-mm-dd
+        dateStr=rawDate.split('/').reverse().join('-');
+      } else if(rawDate instanceof Date || (typeof rawDate==='object')){
+        // objeto Date vindo do Sheets
+        var d=new Date(rawDate);
+        dateStr=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      } else if(typeof rawDate==='string'){
+        // ISO string ex: "2026-04-09T03:00:00.000Z"
+        var d=new Date(rawDate);
+        if(!isNaN(d)) dateStr=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()+1).padStart(2,'0');
+      }
+    }
+    // Trata hora — pode vir como string "09:00" ou objeto Date/número serial
+    var rawTime=r['Entrevista Hora'];
+    var timeStr='';
+    if(rawTime){
+      if(typeof rawTime==='string' && rawTime.includes(':')){
+        timeStr=rawTime.substring(0,5);
+      } else if(rawTime instanceof Date || typeof rawTime==='object'){
+        var t=new Date(rawTime);
+        timeStr=String(t.getUTCHours()).padStart(2,'0')+':'+String(t.getUTCMinutes()).padStart(2,'0');
+      } else if(typeof rawTime==='number'){
+        // serial fraction: 0.375 = 09:00
+        var totalMin=Math.round(rawTime*24*60);
+        timeStr=String(Math.floor(totalMin/60)).padStart(2,'0')+':'+String(totalMin%60).padStart(2,'0');
+      }
+    }
+    return {
+      id:r['ID'],
+      name:r['Nome'],
+      phone:String(r['Telefone']||''),
+      email:r['Email'],
+      cpf:String(r['CPF']||''),
+      contactName:r['Contato Nome'],
+      contactRelation:r['Contato Parentesco'],
+      contactPhone:String(r['Contato Telefone']||''),
+      q1:r['Q1'], q2:r['Q2'], q3:r['Q3'], q4:r['Q4'],
+      interview:{date:dateStr, time:timeStr},
+      resume:r['Curriculo']&&r['Curriculo']!='—'?{name:r['Curriculo']}:null,
+      status:r['Status']==='Aprovado'?'approved':r['Status']==='Reprovado'?'rejected':'pending',
+      createdAt:r['Criado em']
+    };
+  });
+}
+
+let curPage='candidato', curStep=0;
+let formData={name:'',phone:'',email:'',cpf:'',resume:null,
+  civil:'',filhos:'',moraCom:'',endereco:'',
+  cname:'',cphone:'',crel:'',
+  q1:'',q2:'',q3:'',q4:'',q5:'',
+  expAnterior:'',expVendas:'',expVendasDesc:'',salario:'',
+  pont:'',dinamica:'',proativ:'',organ:'',
+  cincoAnos:'',pontosFortes:'',pontosFracos:'',
+  interview:null};
+const _now=new Date();
+let calState={month:_now.getMonth(), year:_now.getFullYear(), selDate:null, selTime:null};
+let adminCalState={month:_now.getMonth(), year:_now.getFullYear(), selDate:null};
+let currentCandId=null;
+
+// ── NAVEGAÇÃO ────────────────────────────────────────────
+function showPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page'+p.charAt(0).toUpperCase()+p.slice(1)).classList.add('active');
+  curPage=p;
+  document.getElementById('navBtn').textContent=p==='candidato'?'Admin':'← Candidatos';
+}
+
+function toggleNav(){
+  if(curPage==='candidato'){showPage('login');document.getElementById('loginPass').value='';document.getElementById('loginErr').style.display='none';}
+  else{showPage('candidato');}
+}
+
+// ── LOGIN ────────────────────────────────────────────────
+function doLogin(){
+  const p=document.getElementById('loginPass').value;
+  if(p===getPass()){showPage('admin');renderAdmin();}
+  else{const e=document.getElementById('loginErr');e.style.display='block';setTimeout(()=>e.style.display='none',2000);}
+}
+
+// ── FORM CANDIDATO ───────────────────────────────────────
+const STEP_TITLES=['Dados Pessoais','Dados Complementares','Contato de Emergência','Seu Perfil','Experiências','Avaliação Comportamental','Agendamento'];
+const STEP_IDS=[0,'A',1,2,'B','C',3];
+
+function showStep(s){
+  [0,'A',1,2,'B','C',3,4].forEach(x=>{
+    const el=document.getElementById('step'+x);
+    if(el) el.style.display='none';
+  });
+  const el=document.getElementById('step'+s);
+  if(el) el.style.display='block';
+  if(s!==4){
+    const idx=STEP_IDS.indexOf(s);
+    document.getElementById('stepTitle').textContent=STEP_TITLES[idx]||'';
+    document.getElementById('stepSub').textContent='Passo '+(idx+1)+' de '+STEP_IDS.length;
+    for(let i=0;i<6;i++){
+      const d=document.getElementById('dot'+i);
+      if(d) d.className='step-dot'+(i===idx?' active':i<idx?' done':'');
+    }
+  }
+  curStep=s;
+}
+
+async function nextStep(s){
+  if(s===0){
+    const name=document.getElementById('f_name').value.trim();
+    const phone=document.getElementById('f_phone').value.trim();
+    const email=document.getElementById('f_email').value.trim();
+    const emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    let ok=true;
+    document.getElementById('e_name').style.display=name?'none':'block'; if(!name)ok=false;
+    document.getElementById('e_phone').style.display=phone?'none':'block'; if(!phone)ok=false;
+    if(!email||!emailOk){document.getElementById('e_email').style.display='block';document.getElementById('e_email').textContent=!email?'Obrigatório':'E-mail inválido';ok=false;}
+    else document.getElementById('e_email').style.display='none';
+    if(!ok)return;
+    formData.name=name; formData.phone=phone; formData.email=email;
+    formData.cpf=document.getElementById('f_cpf').value.trim();
+    showStep('A'); return;
+  }
+  if(s==='A'){
+    const civil=document.getElementById('f_civil').value;
+    const filhos=document.getElementById('f_filhos').value;
+    const mora=document.getElementById('f_moraCom').value.trim();
+    const end=document.getElementById('f_endereco').value.trim();
+    let ok=true;
+    document.getElementById('e_civil').style.display=civil?'none':'block'; if(!civil)ok=false;
+    document.getElementById('e_filhos').style.display=filhos?'none':'block'; if(!filhos)ok=false;
+    document.getElementById('e_moraCom').style.display=mora?'none':'block'; if(!mora)ok=false;
+    document.getElementById('e_endereco').style.display=end?'none':'block'; if(!end)ok=false;
+    if(!ok)return;
+    formData.civil=civil; formData.filhos=filhos; formData.moraCom=mora; formData.endereco=end;
+    showStep(1); return;
+  }
+  if(s===1){
+    const cn=document.getElementById('f_cname').value.trim();
+    const cr=document.getElementById('f_crel').value;
+    const cp=document.getElementById('f_cphone').value.trim();
+    let ok=true;
+    document.getElementById('e_cname').style.display=cn?'none':'block'; if(!cn)ok=false;
+    document.getElementById('e_crel').style.display=cr?'none':'block'; if(!cr)ok=false;
+    document.getElementById('e_cphone').style.display=cp?'none':'block'; if(!cp)ok=false;
+    if(!ok)return;
+    formData.cname=cn; formData.crel=cr; formData.cphone=cp;
+    showStep(2); return;
+  }
+  if(s===2){
+    let ok=true;
+    ['q1','q2','q3','q4','q5'].forEach(q=>{
+      document.getElementById('e_'+q).style.display=formData[q]?'none':'block';
+      if(!formData[q])ok=false;
+    });
+    if(!ok)return;
+    showStep('B'); return;
+  }
+  if(s==='B'){
+    const sal=document.getElementById('f_salario').value.trim();
+    document.getElementById('e_salario').style.display=sal?'none':'block';
+    if(!sal)return;
+    formData.expAnterior=document.getElementById('f_expAnterior').value.trim();
+    formData.expVendasDesc=document.getElementById('f_expVendasDesc').value.trim();
+    formData.salario=sal;
+    // expVendas já foi salvo via selectQ ao clicar no radio
+    showStep('C'); return;
+  }
+  if(s==='C'){
+    let ok=true;
+    ['pont','dinamica','proativ','organ'].forEach(q=>{
+      document.getElementById('e_'+q).style.display=formData[q]?'none':'block';
+      if(!formData[q])ok=false;
+    });
+    const anos=document.getElementById('f_5anos').value.trim();
+    const fortes=document.getElementById('f_pontosFortes').value.trim();
+    const fracos=document.getElementById('f_pontosFracos').value.trim();
+    document.getElementById('e_5anos').style.display=anos?'none':'block'; if(!anos)ok=false;
+    document.getElementById('e_pontosFortes').style.display=fortes?'none':'block'; if(!fortes)ok=false;
+    document.getElementById('e_pontosFracos').style.display=fracos?'none':'block'; if(!fracos)ok=false;
+    if(!ok)return;
+    formData.cincoAnos=anos; formData.pontosFortes=fortes; formData.pontosFracos=fracos;
+    showStep(3);
+    document.getElementById('calendarWrap').innerHTML='<div style="text-align:center;padding:32px;color:#666"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2" style="animation:spin 1s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg><br/><br/>Verificando horários disponíveis...</div>';
+    try{
+      const resp=await fetch(GS_URL);
+      const json=await resp.json();
+      if(json.ok){
+        const sl={};
+        json.data.forEach(r=>{
+          var rawDate=r['Entrevista Data'],rawTime=r['Entrevista Hora'],dateStr='',timeStr='';
+          if(rawDate&&typeof rawDate==='string'&&rawDate.includes('/')) dateStr=rawDate.split('/').reverse().join('-');
+          if(rawTime&&typeof rawTime==='string'&&rawTime.includes(':')) timeStr=rawTime.trim().substring(0,5);
+          if(dateStr&&timeStr) sl[dateStr+'_'+timeStr]=true;
+        });
+        localStorage.setItem(LK,JSON.stringify(sl));
+      }
+    }catch(e){console.warn('Usando cache local para slots');}
+    renderCalendar(); return;
+  }
+}
+
+function goStep(stepId, dir){
+  const order=['step0','stepA','step1','step2','stepB','stepC','step3'];
+  const idx=order.indexOf(stepId);
+  if(dir==='back'&&idx>0){
+    const prevId=order[idx-1];
+    const s=prevId.replace('step','');
+    // convert numeric strings back to numbers for step IDs that are numbers
+    showStep(isNaN(s)?s:Number(s));
+  }
+}
+
+function prevStep(s){
+  const order=[0,'A',1,2,'B','C',3];
+  const idx=order.indexOf(s);
+  if(idx>0) showStep(order[idx-1]);
+}
+
+function selectQ(q,val,el){
+  formData[q]=val;
+  const group=el.parentElement;
+  group.querySelectorAll('.radio-opt').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+  const errEl=document.getElementById('e_'+q);
+  if(errEl) errEl.style.display='none';
+}
+
+// ── MÁSCARAS ─────────────────────────────────────────────
+function maskPhone(el){
+  let v=el.value.replace(/\D/g,'').substring(0,11);
+  if(v.length>10) v=v.replace(/^(\d{2})(\d{5})(\d{4}).*/,'($1) $2-$3');
+  else if(v.length>6) v=v.replace(/^(\d{2})(\d{4})(\d*)/,'($1) $2-$3');
+  else if(v.length>2) v=v.replace(/^(\d{2})(\d*)/,'($1) $2');
+  else if(v.length>0) v='('+v;
+  el.value=v;
+}
+function maskCPF(el){
+  let v=el.value.replace(/\D/g,'').substring(0,11);
+  if(v.length>9) v=v.replace(/^(\d{3})(\d{3})(\d{3})(\d*)/,'$1.$2.$3-$4');
+  else if(v.length>6) v=v.replace(/^(\d{3})(\d{3})(\d*)/,'$1.$2.$3');
+  else if(v.length>3) v=v.replace(/^(\d{3})(\d*)/,'$1.$2');
+  el.value=v;
+}
+
+// ── UPLOAD ───────────────────────────────────────────────
+function handleFile(file){
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    formData.resume={name:file.name, size:file.size, data:e.target.result};
+    const area=document.getElementById('uploadArea');
+    area.classList.add('done');
+    document.getElementById('uploadContent').innerHTML='<div style="font-size:24px;margin-bottom:8px">✅</div><div style="font-weight:600;color:#3A6B0A;font-size:14px">'+file.name+'</div><div style="font-size:12px;color:#666;margin-top:4px">'+(file.size/1024).toFixed(0)+' KB — clique para trocar</div>';
+  };
+  reader.readAsDataURL(file);
+}
+function handleDrop(e){
+  e.preventDefault();
+  document.getElementById('uploadArea').classList.remove('drag');
+  const file=e.dataTransfer.files[0];
+  if(file)handleFile(file);
+}
+
+// ── CALENDÁRIO CANDIDATO ─────────────────────────────────
+const MN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+function renderCalendar(){
+  const slots=getSlots();
+  const blocked=getBlocked();
+  const {month,year,selDate,selTime}=calState;
+  const dim=new Date(year,month+1,0).getDate();
+  const fd=new Date(year,month,1).getDay();
+  const today=new Date(); today.setHours(0,0,0,0);
+  const dk=(d)=>year+'-'+String(month+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+
+  let html='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">';
+  html+='<button onclick="calNav(-1)" style="background:none;border:1.5px solid #E8E8E0;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:16px">‹</button>';
+  html+='<span style="font-weight:700;font-size:16px;color:#1A1A1A">'+MN[month]+' '+year+'</span>';
+  html+='<button onclick="calNav(1)" style="background:none;border:1.5px solid #E8E8E0;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:16px">›</button></div>';
+
+  html+='<div class="cal-grid" style="margin-bottom:4px">';
+  ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].forEach(d=>{html+='<div class="cal-day-name">'+d+'</div>';});
+  html+='</div><div class="cal-grid">';
+
+  for(let i=0;i<fd;i++) html+='<div></div>';
+  for(let d=1;d<=dim;d++){
+    const dateStr=dk(d);
+    const dt=new Date(year,month,d);
+    const past=dt<today;
+    const allBooked=TIME_SLOTS.every(t=>slots[dateStr+'_'+t]);
+    const isBlockedByAdmin=blocked.includes(dateStr);
+    const isSel=selDate===dateStr;
+    const isDisabled=past||allBooked||isBlockedByAdmin;
+    const hasDot=!isDisabled&&!isSel;
+    let cls='cal-day';
+    if(isDisabled) cls+=' disabled';
+    else if(isSel) cls+=' selected';
+    if(hasDot) cls+=' has-dot';
+    const click=isDisabled?'':'onclick="selectDate(\''+dateStr+'\')"';
+    html+='<div class="'+cls+'" '+click+'>'+d+(isBlockedByAdmin&&!past?'<div style="font-size:9px;opacity:.6">indispon.</div>':'')+'</div>';
+  }
+  html+='</div>';
+
+  if(selDate){
+    html+='<div style="margin-top:20px"><div style="font-size:13px;font-weight:700;color:#666;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px">Horários disponíveis</div>';
+    const avail=TIME_SLOTS.filter(t=>!slots[selDate+'_'+t]);
+    if(avail.length===0){
+      html+='<div style="color:#A32D2D;font-size:14px;padding:12px;background:#FDEAEA;border-radius:8px">Sem horários disponíveis. Escolha outra data.</div>';
+    } else {
+      html+='<div class="time-wrap">';
+      TIME_SLOTS.forEach(t=>{
+        const booked=slots[selDate+'_'+t];
+        const isSel=selTime===t;
+        let cls='time-btn';
+        if(booked) cls+=' booked';
+        else if(isSel) cls+=' selected';
+        const click=booked?'':'onclick="selectTime(\''+t+'\')"';
+        html+='<button class="'+cls+'" '+click+'>'+t+(booked?' ✗':'')+'</button>';
+      });
+      html+='</div>';
+    }
+    html+='</div>';
+  }
+
+  document.getElementById('calendarWrap').innerHTML=html;
+}
+
+function calNav(dir){
+  calState.month+=dir;
+  if(calState.month<0){calState.month=11;calState.year--;}
+  if(calState.month>11){calState.month=0;calState.year++;}
+  calState.selDate=null; calState.selTime=null;
+  formData.interview=null;
+  document.getElementById('selectedHint').style.display='none';
+  renderCalendar();
+}
+
+function selectDate(d){
+  calState.selDate=d; calState.selTime=null;
+  formData.interview=null;
+  document.getElementById('selectedHint').style.display='none';
+  renderCalendar();
+}
+
+function selectTime(t){
+  calState.selTime=t;
+  formData.interview={date:calState.selDate, time:t};
+  const parts=calState.selDate.split('-');
+  const fmt=parts[2]+'/'+parts[1]+'/'+parts[0];
+  const hint=document.getElementById('selectedHint');
+  hint.textContent='📅 Entrevista: '+fmt+' às '+t;
+  hint.style.display='block';
+  document.getElementById('e_interview').style.display='none';
+  renderCalendar();
+}
+
+// ── SUBMIT ───────────────────────────────────────────────
+async function submitForm(){
+  if(!formData.interview){
+    document.getElementById('e_interview').style.display='block';
+    return;
+  }
+  const candidate={
+    id:Date.now(), status:'pending', createdAt:new Date().toISOString(),
+    name:formData.name, phone:formData.phone, email:formData.email, cpf:formData.cpf,
+    resume:formData.resume?{name:formData.resume.name, size:formData.resume.size, data:formData.resume.data}:null,
+    contactName:formData.cname, contactPhone:formData.cphone, contactRelation:formData.crel,
+    q1:formData.q1, q2:formData.q2, q3:formData.q3, q4:formData.q4, q5:formData.q5,
+    civil:formData.civil, filhos:formData.filhos, moraCom:formData.moraCom, endereco:formData.endereco,
+    expAnterior:formData.expAnterior, expVendas:formData.expVendas, expVendasDesc:formData.expVendasDesc, salario:formData.salario,
+    pont:formData.pont, dinamica:formData.dinamica, proativ:formData.proativ, organ:formData.organ,
+    cincoAnos:formData.cincoAnos, pontosFortes:formData.pontosFortes, pontosFracos:formData.pontosFracos,
+    interview:formData.interview
+  };
+
+  // Salvar no localStorage como cache
+  try{
+    const list=getCands(); list.push(candidate);
+    localStorage.setItem(SK,JSON.stringify(list));
+    const sl=getSlots();
+    sl[formData.interview.date+'_'+formData.interview.time]=true;
+    localStorage.setItem(LK,JSON.stringify(sl));
+  }catch(e){}
+
+  // Salvar no Google Sheets
+  const btn=document.querySelector('#step3 .btn-primary');
+  const origTxt=btn.textContent;
+  btn.textContent='Salvando...';
+  btn.disabled=true;
+  try{
+    await saveToSheets(candidate);
+  }catch(e){
+    btn.textContent=origTxt;
+    btn.disabled=false;
+    alert('Erro ao enviar para o Google Sheets:\n'+e.message);
+    return;
+  }
+  btn.textContent=origTxt;
+  btn.disabled=false;
+
+  const parts=formData.interview.date.split('-');
+  const fmt=parts[2]+'/'+parts[1]+'/'+parts[0];
+  const firstName=formData.name.split(' ')[0];
+  document.getElementById('successMsg').innerHTML='Entrevista agendada: <strong>'+fmt+' às '+formData.interview.time+'</strong><br/>Em breve você receberá confirmação pelo WhatsApp.';
+  const msg=encodeURIComponent('Olá '+firstName+'! 👋\n\nSua inscrição foi recebida com sucesso pela *FACILITA CELL*! 🎉\n\nSua entrevista:\n📅 *'+fmt+'* às *'+formData.interview.time+'*\n\nAguarde nossa confirmação! Caso não possa comparecer, responda esta mensagem. 🙏');
+  document.getElementById('waLink').href='https://wa.me/55'+formData.phone.replace(/\D/g,'')+('?text='+msg);
+  showStep(4);
+}
+
+function resetForm(){
+  formData={name:'',phone:'',email:'',cpf:'',resume:null,
+    civil:'',filhos:'',moraCom:'',endereco:'',
+    cname:'',cphone:'',crel:'',
+    q1:'',q2:'',q3:'',q4:'',q5:'',
+    expAnterior:'',expVendas:'',expVendasDesc:'',salario:'',
+    pont:'',dinamica:'',proativ:'',organ:'',
+    cincoAnos:'',pontosFortes:'',pontosFracos:'',
+    interview:null};
+  const _r=new Date();
+  calState={month:_r.getMonth(),year:_r.getFullYear(),selDate:null,selTime:null};
+  ['f_name','f_phone','f_email','f_cpf','f_cname','f_cphone','f_civil','f_filhos','f_moraCom','f_endereco','f_salario','f_expAnterior','f_expVendasDesc','f_5anos','f_pontosFortes','f_pontosFracos'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.value='';
+  });
+  document.getElementById('f_crel').value='';
+  document.querySelectorAll('.radio-opt').forEach(x=>x.classList.remove('sel'));
+  document.getElementById('expVendasDetalhe').style.display='none';
+  const area=document.getElementById('uploadArea');
+  area.classList.remove('done');
+  document.getElementById('uploadContent').innerHTML='<div style="width:48px;height:48px;border-radius:12px;background:#FFF3E8;display:flex;align-items:center;justify-content:center;margin:0 auto 12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div><div style="font-weight:600;color:#1A1A1A;font-size:14px">Arraste ou clique para anexar currículo</div><div style="font-size:12px;color:#666;margin-top:4px">PDF, DOC ou DOCX</div>';
+  showStep(0);
+}
+
+// ── ADMIN ────────────────────────────────────────────────
+async function switchTab(t){
+  ['tabCal','tabCand','tabAvisos','tabPass'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.style.display='none';
+  });
+  ['tabCalBtn','tabCandBtn','tabAvisosBtn','tabPassBtn'].forEach(id=>{
+    const btn=document.getElementById(id);
+    if(btn) btn.classList.remove('active');
+  });
+  const showId='tab'+t.charAt(0).toUpperCase()+t.slice(1);
+  const showEl=document.getElementById(showId);
+  if(showEl) showEl.style.display='block';
+  const showBtn=document.getElementById(showId+'Btn');
+  if(showBtn) showBtn.classList.add('active');
+  if(t==='cand'){
+    try{
+      const cands=await loadCandsFromSheets();
+      localStorage.setItem(SK,JSON.stringify(cands));
+      const sl={};
+      cands.forEach(c=>{if(c.interview&&c.interview.date&&c.interview.time)sl[c.interview.date+'_'+c.interview.time]=true;});
+      localStorage.setItem(LK,JSON.stringify(sl));
+    }catch(e){console.warn('Usando cache local');}
+    renderCandList();
+  }
+  if(t==='cal') renderAdminCal();
+  if(t==='avisos') renderAvisosTab();
+}
+
+async function renderAdmin(){
+  // Garante visibilidade correta das abas
+  ['tabCal','tabCand','tabAvisos','tabPass'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.style.display='none';
+  });
+  const calEl=document.getElementById('tabCal');
+  if(calEl) calEl.style.display='block';
+  ['tabCalBtn','tabCandBtn','tabAvisosBtn','tabPassBtn'].forEach(id=>{
+    const b=document.getElementById(id);
+    if(b) b.classList.remove('active');
+  });
+  const calBtn=document.getElementById('tabCalBtn');
+  if(calBtn) calBtn.classList.add('active');
+
+  renderStats();
+  renderAdminCal();
+  // Carrega do Google Sheets e atualiza localStorage
+  try{
+    const cands=await loadCandsFromSheets();
+    localStorage.setItem(SK,JSON.stringify(cands));
+    const sl={};
+    cands.forEach(c=>{if(c.interview&&c.interview.date&&c.interview.time)sl[c.interview.date+'_'+c.interview.time]=true;});
+    localStorage.setItem(LK,JSON.stringify(sl));
+  }catch(e){
+    console.warn('Sheets indisponível, usando cache local:',e.message);
+  }
+  renderStats();
+  renderAdminCal();
+  renderCandList();
+}
+
+function renderStats(){
+  const cands=getCands();
+  const stats=[
+    {l:'Total',v:cands.length,c:'#FF6B00'},
+    {l:'Aprovados',v:cands.filter(c=>c.status==='approved').length,c:'#3A6B0A'},
+    {l:'Pendentes',v:cands.filter(c=>c.status==='pending').length,c:'#884F0B'},
+    {l:'Reprovados',v:cands.filter(c=>c.status==='rejected').length,c:'#A32D2D'}
+  ];
+  document.getElementById('statsBar').innerHTML=stats.map(s=>'<div class="stat-box"><div class="stat-num" style="color:'+s.c+'">'+s.v+'</div><div class="stat-lbl">'+s.l+'</div></div>').join('');
+}
+
+// ── CALENDÁRIO ADMIN ─────────────────────────────────────
+function renderAdminCal(){
+  const cands=getCands();
+  const{month,year,selDate}=adminCalState;
+  const dim=new Date(year,month+1,0).getDate();
+  const fd=new Date(year,month,1).getDay();
+  const dk=d=>year+'-'+String(month+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  const getIv=d=>cands.filter(c=>c.interview&&c.interview.date===dk(d));
+
+  let html='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">';
+  html+='<button onclick="adminCalNav(-1)" style="background:none;border:1.5px solid #E8E8E0;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:16px">‹</button>';
+  html+='<span style="font-weight:700;font-size:16px;color:#1A1A1A">'+MN[month]+' '+year+'</span>';
+  html+='<button onclick="adminCalNav(1)" style="background:none;border:1.5px solid #E8E8E0;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:16px">›</button></div>';
+  html+='<div class="cal-grid" style="margin-bottom:4px">';
+  ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].forEach(d=>{html+='<div class="cal-day-name">'+d+'</div>';});
+  html+='</div><div class="cal-grid">';
+  for(let i=0;i<fd;i++) html+='<div></div>';
+  for(let d=1;d<=dim;d++){
+    const dateStr=dk(d), iv=getIv(d), isSel=selDate===dateStr;
+    let cls='cal-day'+(isSel?' selected':'');
+    html+='<div class="'+cls+'" onclick="adminSelectDate(\''+dateStr+'\')">'+d;
+    if(iv.length>0) html+='<div style="position:absolute;top:4px;right:4px;width:16px;height:16px;border-radius:50%;background:'+(isSel?'rgba(255,255,255,.9)':'#FF6B00')+';color:'+(isSel?'#FF6B00':'white')+';font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center">'+iv.length+'</div>';
+    html+='</div>';
+  }
+  html+='</div>';
+
+  if(selDate){
+    const sc=cands.filter(c=>c.interview&&c.interview.date===selDate).sort((a,b)=>a.interview.time.localeCompare(b.interview.time));
+    const parts=selDate.split('-');
+    html+='<div style="margin-top:20px"><div style="font-size:13px;font-weight:700;color:#666;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px">Entrevistas em '+parts[2]+'/'+parts[1]+'/'+parts[0]+'</div>';
+    if(sc.length===0){
+      html+='<div style="color:#666;font-size:14px;padding:12px;background:#F5F5F0;border-radius:8px">Nenhuma entrevista neste dia.</div>';
+    } else {
+      sc.forEach(c=>{
+        const initials=c.name.split(' ').slice(0,2).map(n=>n[0]).join('');
+        const tagCls=c.status==='approved'?'tag-ok':c.status==='rejected'?'tag-no':'tag-pend';
+        const tagTxt=c.status==='approved'?'Aprovado':c.status==='rejected'?'Reprovado':'Pendente';
+        html+='<div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#F5F5F0;border-radius:8px;margin-bottom:6px"><div class="avatar" style="width:32px;height:32px;font-size:11px">'+initials+'</div><div style="flex:1"><div style="font-weight:600;font-size:13px">'+c.name+'</div><div style="font-size:12px;color:#666">⏰ '+c.interview.time+' — '+c.phone+'</div></div><span class="tag '+tagCls+'">'+tagTxt+'</span></div>';
+      });
+    }
+    html+='</div>';
+  }
+  document.getElementById('adminCalWrap').innerHTML=html;
+}
+
+function adminCalNav(dir){
+  adminCalState.month+=dir;
+  if(adminCalState.month<0){adminCalState.month=11;adminCalState.year--;}
+  if(adminCalState.month>11){adminCalState.month=0;adminCalState.year++;}
+  adminCalState.selDate=null;
+  renderAdminCal();
+}
+
+function adminSelectDate(d){
+  adminCalState.selDate=adminCalState.selDate===d?null:d;
+  renderAdminCal();
+}
+
+// ── LISTA CANDIDATOS ─────────────────────────────────────
+function renderCandList(){
+  const searchEl=document.getElementById('candSearch');
+  const filterEl=document.getElementById('candFilter');
+  const q=(searchEl?searchEl.value.toLowerCase().trim():'');
+  const f=(filterEl?filterEl.value:'');
+  let cands=getCands().sort((a,b)=>b.id-a.id);
+  if(f) cands=cands.filter(c=>c.status===f);
+  if(q) cands=cands.filter(c=>(c.name||'').toLowerCase().includes(q)||(c.phone||'').includes(q));
+  const list=document.getElementById('candList');
+  const detail=document.getElementById('candDetail');
+  detail.style.display='none';
+  list.style.display='block';
+  if(cands.length===0){
+    list.innerHTML='<div class="card" style="text-align:center;padding:48px;color:#666"><div style="font-size:40px;margin-bottom:12px">📋</div><div style="font-weight:600">'+(q||f?'Nenhum resultado encontrado.':'Nenhum candidato cadastrado ainda.')+'</div></div>';
+    return;
+  }
+  const scoreOf=c=>{
+    const vals=[c.pont,c.dinamica,c.proativ,c.organ].map(v=>parseInt(v)||0);
+    const s=vals.reduce((a,b)=>a+b,0);
+    return s>0?s:null;
+  };
+  list.innerHTML=cands.map(c=>{
+    const initials=c.name.split(' ').slice(0,2).map(n=>n[0]).join('');
+    const tagCls=c.status==='approved'?'tag-ok':c.status==='rejected'?'tag-no':'tag-pend';
+    const tagTxt=c.status==='approved'?'✓ Aprovado':c.status==='rejected'?'✗ Reprovado':'⏳ Pendente';
+    const ivInfo=c.interview?' • 📅 '+c.interview.date.split('-').reverse().join('/')+' '+c.interview.time:'';
+    const sc=scoreOf(c);
+    const scoreBadge=sc!==null?'<span style="font-size:11px;background:#FFF3E8;color:#FF6B00;border-radius:4px;padding:2px 6px;font-weight:700;margin-left:6px">⭐ '+sc+'/20</span>':'';
+    return '<div class="card" onclick="openCand('+c.id+')" style="cursor:pointer"><div class="candidate-row"><div class="avatar" style="width:44px;height:44px;font-size:14px">'+initials+'</div><div style="flex:1"><div style="font-weight:700;font-size:15px;color:#1A1A1A">'+c.name+scoreBadge+'</div><div style="font-size:13px;color:#666">'+c.phone+ivInfo+'</div></div><span class="tag '+tagCls+'">'+tagTxt+'</span></div></div>';
+  }).join('');
+}
+
+function openCand(id){
+  currentCandId=id;
+  const cands=getCands();
+  const c=cands.find(x=>x.id===id);
+  if(!c)return;
+  document.getElementById('candList').style.display='none';
+  const detail=document.getElementById('candDetail');
+  detail.style.display='block';
+  const initials=c.name.split(' ').slice(0,2).map(n=>n[0]).join('');
+  const tagCls=c.status==='approved'?'tag-ok':c.status==='rejected'?'tag-no':'tag-pend';
+  const tagTxt=c.status==='approved'?'✓ Aprovado':c.status==='rejected'?'✗ Reprovado':'⏳ Pendente';
+  const ivFmt=c.interview?c.interview.date.split('-').reverse().join('/')+' às '+c.interview.time:'—';
+
+  const qRows=[
+    {q:'Gosta de atendimento ao público?',a:c.q1},
+    {q:'Disponibilidade imediata?',a:c.q2},
+    {q:'Disponibilidade aos sábados?',a:c.q3},
+    {q:'Gosta de trabalhar em equipe?',a:c.q4},
+    {q:'Disponibilidade em horário de almoço?',a:c.q5}
+  ].filter(r=>r.a).map((r,i,arr)=>'<div class="profile-row'+(i===arr.length-1?' last':'')+'"><span>'+r.q+'</span><span style="font-weight:700;color:'+(r.a==='Sim'?'#3A6B0A':'#A32D2D')+'">'+r.a+'</span></div>').join('');
+
+  const infoBlock=(lbl,val)=>'<div class="info-block"><div class="info-lbl">'+lbl+'</div><div class="info-val">'+(val||'—')+'</div></div>';
+  const nota=(n)=>'<span style="display:inline-block;background:#FF6B00;color:white;border-radius:6px;padding:2px 10px;font-weight:700;font-size:13px">'+n+'/5</span>';
+
+  const approveBtn=c.status==='pending'?
+    '<div style="display:flex;gap:10px;padding-top:16px;border-top:1px solid #E8E8E0"><button class="btn btn-green" style="flex:1;padding:13px;font-size:15px" onclick="updateStatus('+id+',\'approved\')">✓ Aprovar e notificar</button><button class="btn btn-red" style="flex:1;padding:13px;font-size:15px" onclick="updateStatus('+id+',\'rejected\')">✗ Reprovar e notificar</button></div>':
+    '<div style="display:flex;gap:10px;padding-top:16px;border-top:1px solid #E8E8E0"><button class="btn btn-primary" onclick="sendWA('+id+',\''+c.status+'\')">💬 Reenviar WhatsApp</button><button class="btn btn-secondary" onclick="updateStatusOnly('+id+',\'pending\')" style="font-size:13px">Resetar status</button></div>';
+
+  detail.innerHTML=
+    '<button class="back-btn" onclick="renderCandList()">← Voltar à lista</button>'+
+    '<div class="card">'+
+      '<div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid #E8E8E0">'+
+        '<div class="avatar" style="width:52px;height:52px;font-size:18px">'+initials+'</div>'+
+        '<div style="flex:1"><div style="font-weight:800;font-size:18px;color:#1A1A1A">'+c.name+'</div><div style="font-size:13px;color:#666">'+(c.email||'')+(c.email?' • ':'')+c.phone+'</div></div>'+
+        '<span class="tag '+tagCls+'" style="padding:6px 14px;font-size:13px">'+tagTxt+'</span>'+
+      '</div>'+
+
+      '<div style="font-size:11px;font-weight:700;color:#666;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px">Dados pessoais</div>'+
+      '<div class="grid2" style="margin-bottom:20px">'+
+        infoBlock('CPF', c.cpf)+
+        infoBlock('Entrevista', ivFmt)+
+        infoBlock('Estado civil', c.civil)+
+        infoBlock('Tem filhos?', c.filhos)+
+        infoBlock('Mora com quem', c.moraCom)+
+        infoBlock('Endereço', c.endereco)+
+        infoBlock('Contato de emergência', (c.contactName||'')+(c.contactRelation?' ('+c.contactRelation+')':'')+' — '+(c.contactPhone||''))+
+        (c.resume?'<div class="info-block"><div class="info-lbl">Currículo</div><div class="info-val">'+(c.resume.data?'<a href="'+c.resume.data+'" download="'+c.resume.name+'" style="color:#FF6B00;font-weight:600;text-decoration:none">📄 '+c.resume.name+' — baixar</a>':'📄 '+c.resume.name)+'</div></div>':'')+
+      '</div>'+
+
+      '<div style="font-size:11px;font-weight:700;color:#666;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px">Experiências</div>'+
+      '<div class="grid2" style="margin-bottom:20px">'+
+        infoBlock('Pretensão salarial', c.salario)+
+        infoBlock('Experiência com vendas?', c.expVendas)+
+        '<div class="info-block" style="grid-column:1/-1"><div class="info-lbl">Experiências anteriores</div><div class="info-val">'+(c.expAnterior||'—')+'</div></div>'+
+        (c.expVendasDesc?'<div class="info-block" style="grid-column:1/-1"><div class="info-lbl">Detalhes experiência com vendas</div><div class="info-val">'+c.expVendasDesc+'</div></div>':'')+
+      '</div>'+
+
+      '<div style="font-size:11px;font-weight:700;color:#666;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px">Avaliação comportamental</div>'+
+      '<div class="grid2" style="margin-bottom:8px">'+
+        '<div class="info-block"><div class="info-lbl">Pontualidade</div><div class="info-val">'+nota(c.pont||'?')+'</div></div>'+
+        '<div class="info-block"><div class="info-lbl">Dinâmica com vendas</div><div class="info-val">'+nota(c.dinamica||'?')+'</div></div>'+
+        '<div class="info-block"><div class="info-lbl">Proatividade</div><div class="info-val">'+nota(c.proativ||'?')+'</div></div>'+
+        '<div class="info-block"><div class="info-lbl">Organização</div><div class="info-val">'+nota(c.organ||'?')+'</div></div>'+
+      '</div>'+
+      '<div class="grid2" style="margin-bottom:20px">'+
+        '<div class="info-block" style="grid-column:1/-1"><div class="info-lbl">Onde se vê daqui 5 anos</div><div class="info-val">'+(c.cincoAnos||'—')+'</div></div>'+
+        '<div class="info-block"><div class="info-lbl">Pontos fortes</div><div class="info-val">'+(c.pontosFortes||'—')+'</div></div>'+
+        '<div class="info-block"><div class="info-lbl">Pontos fracos</div><div class="info-val">'+(c.pontosFracos||'—')+'</div></div>'+
+      '</div>'+
+
+      '<div style="background:#F5F5F0;border-radius:10px;padding:14px 16px;margin-bottom:20px">'+
+        '<div style="font-size:12px;font-weight:700;color:#666;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px">Perfil e disponibilidade</div>'+
+        qRows+
+      '</div>'+
+      '<div style="display:flex;gap:10px;margin-bottom:16px">'+
+        '<button class="btn btn-primary" style="font-size:13px" onclick="sendWA('+id+',\'reminder\')">💬 Lembrete WhatsApp</button>'+
+        '<button class="btn btn-secondary" style="font-size:13px;background:#25D366;color:#fff;border-color:#25D366" onclick="openAiModal('+id+')">🤖 IA WhatsApp</button>'+
+        '<button class="btn btn-secondary" style="font-size:13px" onclick="printCandCurriculo('+id+')">🖨️ Imprimir ficha</button>'+
+      '</div>'+
+      approveBtn+
+    '</div>';
+}
+
+function updateStatus(id, status){
+  const cands=getCands();
+  const idx=cands.findIndex(c=>c.id===id);
+  if(idx===-1)return;
+  cands[idx].status=status;
+  localStorage.setItem(SK,JSON.stringify(cands));
+  sendWA(id, status);
+  renderStats();
+  openCand(id);
+}
+
+function updateStatusOnly(id, status){
+  const cands=getCands();
+  const idx=cands.findIndex(c=>c.id===id);
+  if(idx===-1)return;
+  cands[idx].status=status;
+  localStorage.setItem(SK,JSON.stringify(cands));
+  renderStats();
+  openCand(id);
+}
+
+function sendWA(id, type){
+  const c=getCands().find(x=>x.id===id);
+  if(!c)return;
+  const firstName=c.name.split(' ')[0];
+  const ivFmt=c.interview?c.interview.date.split('-').reverse().join('/')+' às '+c.interview.time:'';
+  const msgs={
+    approved:'Olá '+firstName+'! 🎉\n\nParabéns! Você foi *APROVADO(A)* para a vaga na *FACILITA CELL*! 🧡\n\nEntre em contato para os próximos passos. Seja bem-vindo(a) ao time! 💪',
+    rejected:'Olá '+firstName+'!\n\nAgradecemos sua participação no processo seletivo da *FACILITA CELL*.\n\nInfelizmente desta vez não foi possível avançar. Sentimos muito! 😔\n\nGuardamos seu contato para futuras oportunidades!',
+    reminder:'Olá '+firstName+'! 👋\n\nLembramos que sua entrevista na *FACILITA CELL* é:\n📅 *'+ivFmt+'*\n\nPor favor confirme sua presença respondendo esta mensagem!'
+  };
+  const msg=msgs[type]||'';
+  const ph='55'+c.phone.replace(/\D/g,'');
+  window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+// ── SENHA ────────────────────────────────────────────────
+function savePass(){
+  const p1=document.getElementById('newPass1').value;
+  const p2=document.getElementById('newPass2').value;
+  const msg=document.getElementById('passMsg');
+  if(!p1.trim()){showPassMsg(false,'Digite uma nova senha.');return;}
+  if(p1.length<4){showPassMsg(false,'Senha deve ter ao menos 4 caracteres.');return;}
+  if(p1!==p2){showPassMsg(false,'As senhas não coincidem.');return;}
+  localStorage.setItem(PK,p1);
+  document.getElementById('newPass1').value='';
+  document.getElementById('newPass2').value='';
+  showPassMsg(true,'✓ Senha alterada com sucesso!');
+  setTimeout(()=>msg.style.display='none',3000);
+}
+
+function showPassMsg(ok,txt){
+  const el=document.getElementById('passMsg');
+  el.className='msg-box '+(ok?'msg-ok':'msg-err');
+  el.textContent=txt;
+  el.style.display='block';
+}
+
+// ── IMPRESSÃO ────────────────────────────────────────────
+function buildCurriculoHTML(c){
+  const ivFmt=c.interview?c.interview.date.split('-').reverse().join('/')+' às '+c.interview.time:'—';
+  const qList=[
+    {q:'Gosta de atendimento ao público?', a:c.q1},
+    {q:'Disponibilidade imediata?', a:c.q2},
+    {q:'Disponibilidade aos sábados?', a:c.q3},
+    {q:'Gosta de trabalhar em equipe?', a:c.q4},
+    {q:'Disponibilidade em horário de almoço?', a:c.q5}
+  ].filter(r=>r.a);
+  const nota=n=>'<span style="display:inline-block;background:#FF6B00;color:white;border-radius:4px;padding:1px 8px;font-weight:700;font-size:12px">'+n+'/5</span>';
+  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"/>
+  <title>Ficha — ${c.name}</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;background:#fff;color:#1A1A1A;padding:32px;max-width:720px;margin:0 auto}
+    .header{background:#FF6B00;color:#fff;padding:20px 24px;border-radius:10px;margin-bottom:24px;display:flex;align-items:center;gap:16px}
+    .header h1{font-size:22px;font-weight:800;letter-spacing:1px}
+    .header p{font-size:12px;opacity:.85;margin-top:2px}
+    .avatar{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;flex-shrink:0}
+    .section{margin-bottom:20px}
+    .section-title{font-size:11px;font-weight:700;color:#888;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;padding-bottom:4px;border-bottom:1.5px solid #eee}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .grid3{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
+    .field{background:#F5F5F0;border-radius:6px;padding:8px 12px}
+    .field-label{font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+    .field-value{font-size:13px;font-weight:600;color:#1A1A1A}
+    .q-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #eee;font-size:13px}
+    .q-row:last-child{border-bottom:none}
+    .badge-sim{color:#3A6B0A;font-weight:700}
+    .badge-nao{color:#A32D2D;font-weight:700}
+    .interview-box{background:#FFF3E8;border:1.5px solid #FF6B00;border-radius:8px;padding:14px 18px;display:flex;align-items:center;gap:12px}
+    .interview-box .icon{font-size:28px}
+    .interview-box .date{font-size:18px;font-weight:800;color:#FF6B00}
+    .interview-box .label{font-size:11px;color:#888;text-transform:uppercase;font-weight:700;letter-spacing:.5px;margin-bottom:2px}
+    .footer{margin-top:28px;padding-top:14px;border-top:1px solid #eee;font-size:11px;color:#aaa;text-align:center}
+    @media print{body{padding:16px}.no-print{display:none!important}}
+  </style></head><body>
+  <div class="header">
+    <div class="avatar">${c.name.split(' ').slice(0,2).map(n=>n[0]).join('')}</div>
+    <div><h1>${c.name}</h1><p>Ficha de Inscrição — FACILITA CELL</p></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Dados Pessoais</div>
+    <div class="grid">
+      <div class="field"><div class="field-label">Telefone / WhatsApp</div><div class="field-value">${c.phone}</div></div>
+      <div class="field"><div class="field-label">E-mail</div><div class="field-value">${c.email||'—'}</div></div>
+      <div class="field"><div class="field-label">CPF</div><div class="field-value">${c.cpf||'—'}</div></div>
+      <div class="field"><div class="field-label">Estado civil</div><div class="field-value">${c.civil||'—'}</div></div>
+      <div class="field"><div class="field-label">Tem filhos?</div><div class="field-value">${c.filhos||'—'}</div></div>
+      <div class="field"><div class="field-label">Mora com quem</div><div class="field-value">${c.moraCom||'—'}</div></div>
+      <div class="field" style="grid-column:span 2"><div class="field-label">Endereço</div><div class="field-value">${c.endereco||'—'}</div></div>
+      <div class="field" style="grid-column:span 2"><div class="field-label">Currículo anexado</div><div class="field-value">${c.resume?'📄 '+c.resume.name:'Não enviado'}</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Contato de Emergência</div>
+    <div class="grid">
+      <div class="field"><div class="field-label">Nome</div><div class="field-value">${c.contactName||'—'}</div></div>
+      <div class="field"><div class="field-label">Parentesco</div><div class="field-value">${c.contactRelation||'—'}</div></div>
+      <div class="field" style="grid-column:span 2"><div class="field-label">Telefone</div><div class="field-value">${c.contactPhone||'—'}</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Experiências e Pretensão</div>
+    <div class="grid">
+      <div class="field"><div class="field-label">Pretensão salarial</div><div class="field-value">${c.salario||'—'}</div></div>
+      <div class="field"><div class="field-label">Experiência com vendas?</div><div class="field-value">${c.expVendas||'—'}</div></div>
+      ${c.expAnterior?'<div class="field" style="grid-column:span 2"><div class="field-label">Experiências anteriores</div><div class="field-value">'+c.expAnterior+'</div></div>':''}
+      ${c.expVendasDesc?'<div class="field" style="grid-column:span 2"><div class="field-label">Detalhes de vendas</div><div class="field-value">'+c.expVendasDesc+'</div></div>':''}
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Avaliação Comportamental</div>
+    <div class="grid3" style="margin-bottom:10px">
+      <div class="field"><div class="field-label">Pontualidade</div><div class="field-value">${c.pont?nota(c.pont):'—'}</div></div>
+      <div class="field"><div class="field-label">Dinâmica c/ vendas</div><div class="field-value">${c.dinamica?nota(c.dinamica):'—'}</div></div>
+      <div class="field"><div class="field-label">Proatividade</div><div class="field-value">${c.proativ?nota(c.proativ):'—'}</div></div>
+      <div class="field"><div class="field-label">Organização</div><div class="field-value">${c.organ?nota(c.organ):'—'}</div></div>
+    </div>
+    <div class="grid">
+      ${c.cincoAnos?'<div class="field" style="grid-column:span 2"><div class="field-label">Onde se vê em 5 anos</div><div class="field-value">'+c.cincoAnos+'</div></div>':''}
+      ${c.pontosFortes?'<div class="field"><div class="field-label">Pontos fortes</div><div class="field-value">'+c.pontosFortes+'</div></div>':''}
+      ${c.pontosFracos?'<div class="field"><div class="field-label">Pontos fracos</div><div class="field-value">'+c.pontosFracos+'</div></div>':''}
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-title">Perfil do Candidato</div>
+    ${qList.map(r=>`<div class="q-row"><span>${r.q}</span><span class="${r.a==='Sim'?'badge-sim':'badge-nao'}">${r.a==='Sim'?'✓ Sim':'✗ Não'}</span></div>`).join('')}
+  </div>
+  <div class="section">
+    <div class="section-title">Entrevista Agendada</div>
+    <div class="interview-box">
+      <div class="icon">📅</div>
+      <div><div class="label">Data e Horário</div><div class="date">${ivFmt}</div></div>
+    </div>
+  </div>
+  <div class="footer">Gerado em ${new Date().toLocaleString('pt-BR')} — FACILITA CELL Recrutamento Fase 1</div>
+  <br/><button class="no-print" onclick="window.print()" style="background:#FF6B00;color:#fff;border:none;padding:10px 24px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;display:block;margin:0 auto">🖨️ Imprimir / Salvar PDF</button>
+  </body></html>`;
+}
+
+function printCurriculo(){
+  // Usa formData (logo após o cadastro)
+  const c={
+    name:formData.name, phone:formData.phone, email:formData.email, cpf:formData.cpf,
+    resume:formData.resume, contactName:formData.cname, contactRelation:formData.crel,
+    contactPhone:formData.cphone, q1:formData.q1, q2:formData.q2, q3:formData.q3, q4:formData.q4, q5:formData.q5,
+    civil:formData.civil, filhos:formData.filhos, moraCom:formData.moraCom, endereco:formData.endereco,
+    expAnterior:formData.expAnterior, expVendas:formData.expVendas, expVendasDesc:formData.expVendasDesc, salario:formData.salario,
+    pont:formData.pont, dinamica:formData.dinamica, proativ:formData.proativ, organ:formData.organ,
+    cincoAnos:formData.cincoAnos, pontosFortes:formData.pontosFortes, pontosFracos:formData.pontosFracos,
+    interview:formData.interview
+  };
+  const win=window.open('','_blank');
+  win.document.write(buildCurriculoHTML(c));
+  win.document.close();
+}
+
+function printCandCurriculo(id){
+  // Usa dados do candidato salvo (painel admin)
+  const c=getCands().find(x=>x.id===id);
+  if(!c)return;
+  const win=window.open('','_blank');
+  win.document.write(buildCurriculoHTML(c));
+  win.document.close();
+}
+
+// ── AVISOS ───────────────────────────────────────────────
+function renderAvisosTab(){
+  const av=getAviso();
+  if(av){
+    document.getElementById('av_texto').value=av.texto||'';
+    document.getElementById('av_inicio').value=av.inicio||'';
+    document.getElementById('av_fim').value=av.fim||'';
+  }
+  renderBlockedCalendar();
+  renderBlockedList();
+}
+
+function previewAviso(){
+  const texto=document.getElementById('av_texto').value.trim();
+  const inicio=document.getElementById('av_inicio').value;
+  const fim=document.getElementById('av_fim').value;
+  if(!texto){showAvMsg(false,'Digite o texto do aviso.');return;}
+
+  let expiryTxt='';
+  if(fim){
+    const end=new Date(fim+'T23:59:59');
+    const diff=Math.ceil((end-new Date())/(1000*60*60*24));
+    const fimFmt=fim.split('-').reverse().join('/');
+    if(diff<=0) expiryTxt='Inscrições encerradas em '+fimFmt;
+    else if(diff===1) expiryTxt='⚠️ Último dia! Encerra hoje ('+fimFmt+')';
+    else expiryTxt='Inscrições abertas até '+fimFmt+' — faltam '+diff+' dias';
+  }
+  if(inicio){
+    const inicioFmt=inicio.split('-').reverse().join('/');
+    expiryTxt=(expiryTxt?expiryTxt+' | ':'')+'Início: '+inicioFmt;
+  }
+
+  document.getElementById('avPreviewText').textContent=texto;
+  document.getElementById('avPreviewExpiry').textContent=expiryTxt?'('+expiryTxt+')':'';
+  document.getElementById('avPreview').style.display='block';
+}
+
+function salvarAviso(){
+  const texto=document.getElementById('av_texto').value.trim();
+  const inicio=document.getElementById('av_inicio').value;
+  const fim=document.getElementById('av_fim').value;
+  if(!texto){showAvMsg(false,'Digite o texto do aviso.');return;}
+  if(!fim){showAvMsg(false,'Defina a data de encerramento.');return;}
+  const av={texto,inicio,fim};
+  localStorage.setItem(AK,JSON.stringify(av));
+  showAvMsg(true,'✓ Aviso salvo! Já está visível para os candidatos.');
+  renderNoticeBanner();
+}
+
+function limparAviso(){
+  if(!confirm('Remover o aviso atual?')) return;
+  localStorage.removeItem(AK);
+  document.getElementById('av_texto').value='';
+  document.getElementById('av_inicio').value='';
+  document.getElementById('av_fim').value='';
+  document.getElementById('avPreview').style.display='none';
+  showAvMsg(true,'Aviso removido.');
+  renderNoticeBanner();
+}
+
+function showAvMsg(ok,txt){
+  const el=document.getElementById('avMsg');
+  el.className='msg-box '+(ok?'msg-ok':'msg-err');
+  el.textContent=txt;
+  el.style.display='block';
+  setTimeout(()=>el.style.display='none',3500);
+}
+
+// ── CALENDÁRIO DE BLOQUEIO ───────────────────────────────
+let blockCalState={month:new Date().getMonth(), year:new Date().getFullYear()};
+
+function renderBlockedCalendar(){
+  const {month,year}=blockCalState;
+  const blocked=getBlocked();
+  const dim=new Date(year,month+1,0).getDate();
+  const fd=new Date(year,month,1).getDay();
+  const dk=d=>year+'-'+String(month+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+
+  let html='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">';
+  html+='<button onclick="blockCalNav(-1)" style="background:none;border:1.5px solid #E8E8E0;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:16px">‹</button>';
+  html+='<span style="font-weight:700;font-size:15px;color:#1A1A1A">'+MN[month]+' '+year+'</span>';
+  html+='<button onclick="blockCalNav(1)" style="background:none;border:1.5px solid #E8E8E0;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:16px">›</button></div>';
+  html+='<div style="background:#FDEAEA;border-radius:8px;padding:8px 12px;font-size:12px;color:#A32D2D;font-weight:600;margin-bottom:10px">🚫 Clique em um dia para bloquear ou desbloquear para os candidatos</div>';
+  html+='<div class="cal-grid" style="margin-bottom:4px">';
+  ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].forEach(d=>{html+='<div class="cal-day-name">'+d+'</div>';});
+  html+='</div><div class="cal-grid">';
+  for(let i=0;i<fd;i++) html+='<div></div>';
+  for(let d=1;d<=dim;d++){
+    const dateStr=dk(d);
+    const isBlocked=blocked.includes(dateStr);
+    let cls='cal-day'+(isBlocked?' blocked-admin':'');
+    html+='<div class="'+cls+'" onclick="toggleBlockDay(\''+dateStr+'\')">'+d+(isBlocked?'<div style="font-size:8px;margin-top:1px">🚫</div>':'')+'</div>';
+  }
+  html+='</div>';
+  document.getElementById('blockCalWrap').innerHTML=html;
+}
+
+function blockCalNav(dir){
+  blockCalState.month+=dir;
+  if(blockCalState.month<0){blockCalState.month=11;blockCalState.year--;}
+  if(blockCalState.month>11){blockCalState.month=0;blockCalState.year++;}
+  renderBlockedCalendar();
+}
+
+function toggleBlockDay(dateStr){
+  let blocked=getBlocked();
+  const idx=blocked.indexOf(dateStr);
+  if(idx>=0) blocked.splice(idx,1);
+  else blocked.push(dateStr);
+  blocked.sort();
+  localStorage.setItem(BK,JSON.stringify(blocked));
+  renderBlockedCalendar();
+  renderBlockedList();
+}
+
+function renderBlockedList(){
+  const blocked=getBlocked();
+  const el=document.getElementById('blockedList');
+  if(!el) return;
+  if(blocked.length===0){
+    el.innerHTML='<span style="font-size:13px;color:#aaa">Nenhum dia bloqueado</span>';
+    return;
+  }
+  el.innerHTML=blocked.map(d=>{
+    const parts=d.split('-');
+    const fmt=parts[2]+'/'+parts[1]+'/'+parts[0];
+    return '<span style="display:inline-flex;align-items:center;gap:5px;background:#FDEAEA;color:#A32D2D;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600">🚫 '+fmt+'<button onclick="toggleBlockDay(\''+d+'\')" style="background:none;border:none;cursor:pointer;color:#A32D2D;font-size:14px;line-height:1;padding:0 0 0 2px">×</button></span>';
+  }).join('');
+}
+
+// ── BANNER DINÂMICO ──────────────────────────────────────
+function renderNoticeBanner(){
+  const av=getAviso();
+  const banner=document.getElementById('noticeBanner');
+  if(!av||!av.texto){banner.style.display='none';return;}
+  const now=new Date();
+  const start=av.inicio?new Date(av.inicio+'T00:00:00'):new Date(0);
+  const end=av.fim?new Date(av.fim+'T23:59:59'):new Date(9999,0,1);
+  if(now<start||now>end){banner.style.display='none';return;}
+
+  // Monta texto de encerramento
+  let expiryTxt='';
+  if(av.fim){
+    const diff=Math.ceil((end-now)/(1000*60*60*24));
+    const fimFmt=av.fim.split('-').reverse().join('/');
+    if(diff<=0) expiryTxt='Inscrições encerradas em '+fimFmt;
+    else if(diff===1) expiryTxt='⚠️ Último dia de inscrição! Encerra hoje ('+fimFmt+')';
+    else expiryTxt='Inscrições abertas até '+fimFmt+' — faltam '+diff+' dias';
+  }
+  if(av.inicio){
+    const inicioFmt=av.inicio.split('-').reverse().join('/');
+    expiryTxt=(expiryTxt?expiryTxt+' ':'')+'| Início: '+inicioFmt;
+  }
+
+  document.getElementById('noticeText').textContent=av.texto;
+  document.getElementById('noticeExpiry').textContent=expiryTxt?'('+expiryTxt+')':'';
+  banner.style.display='flex';
+}
+
+// ── IA WHATSAPP ──────────────────────────────────────────
+let aiCandId=null, aiMsgType='lembrete';
+
+function openAiModal(id){
+  aiCandId=id;
+  aiMsgType='lembrete';
+  const c=getCands().find(x=>x.id===id);
+  if(!c) return;
+  document.getElementById('aiModalSub').textContent='Para: '+c.name+' • '+c.phone;
+  document.getElementById('aiResultWrap').style.display='none';
+  document.getElementById('aiCustomWrap').style.display='none';
+  document.getElementById('aiCustomPrompt').value='';
+  document.getElementById('aiModal').classList.add('open');
+}
+
+function closeAiModal(){
+  document.getElementById('aiModal').classList.remove('open');
+}
+
+function setAiType(type){
+  aiMsgType=type;
+  document.getElementById('aiCustomWrap').style.display=type==='personalizada'?'block':'none';
+  document.querySelectorAll('#aiModal .chip').forEach(c=>c.style.background='');
+  document.querySelectorAll('#aiModal .chip').forEach(c=>c.style.color='');
+}
+
+async function generateAiMsg(){
+  const c=getCands().find(x=>x.id===aiCandId);
+  if(!c) return;
+  const ivFmt=c.interview?c.interview.date.split('-').reverse().join('/')+' às '+c.interview.time:'não agendada';
+  const btn=document.getElementById('aiGenBtn');
+  btn.textContent='⏳ Gerando...'; btn.disabled=true;
+  document.getElementById('aiResultWrap').style.display='block';
+  const resultEl=document.getElementById('aiResult');
+  resultEl.className='ai-bubble loading';
+  resultEl.textContent='A IA está redigindo a mensagem...';
+  document.getElementById('aiEditBox').value='';
+
+  const tipos={
+    confirmacao:'confirmação de inscrição recebida com sucesso',
+    lembrete:'lembrete amigável da entrevista que se aproxima',
+    aprovacao:'aprovação no processo seletivo com entusiasmo e boas-vindas',
+    reprovacao:'reprovação de forma gentil e encorajadora, agradecendo a participação e deixando esperança para futuras oportunidades',
+    reagendamento:'solicitação de reagendamento da entrevista de forma educada',
+    personalizada:document.getElementById('aiCustomPrompt').value||'mensagem geral'
+  };
+  const tipoDesc=tipos[aiMsgType]||tipos.lembrete;
+  const perfil=[
+    c.q1?'Gosta de atendimento: '+c.q1:'',
+    c.q2?'Disponibilidade imediata: '+c.q2:'',
+    c.salario?'Pretensão: '+c.salario:'',
+    c.pont?'Pontualidade (auto): '+c.pont+'/5':''
+  ].filter(Boolean).join(', ');
+
+  const systemPrompt=`Você é um assistente de RH da FACILITA CELL, loja de celulares e assistência técnica.
+Escreva mensagens de WhatsApp em português brasileiro, informais mas profissionais, usando emojis com moderação.
+Seja caloroso, direto e humano. Nunca use asteriscos para formatação. Máximo 5 parágrafos curtos.`;
+
+  const userPrompt=`Escreva uma mensagem de WhatsApp para o candidato com as seguintes informações:
+- Nome: ${c.name} (use só o primeiro nome)
+- Telefone: ${c.phone}
+- Entrevista: ${ivFmt}
+- Status atual: ${c.status==='approved'?'Aprovado':c.status==='rejected'?'Reprovado':'Pendente'}
+${perfil?'- Perfil: '+perfil:''}
+
+Tipo de mensagem: ${tipoDesc}
+
+Escreva apenas o texto da mensagem, pronto para copiar e enviar no WhatsApp.`;
+
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:systemPrompt,
+        messages:[{role:'user',content:userPrompt}]
+      })
+    });
+    const data=await resp.json();
+    const msg=data.content&&data.content[0]?data.content[0].text:'Não foi possível gerar a mensagem.';
+    resultEl.className='ai-bubble';
+    resultEl.textContent=msg;
+    document.getElementById('aiEditBox').value=msg;
+  }catch(e){
+    resultEl.className='ai-bubble';
+    resultEl.textContent='Erro ao conectar com a IA. Verifique sua conexão.';
+  }
+  btn.textContent='✨ Gerar mensagem com IA'; btn.disabled=false;
+}
+
+function sendAiWA(){
+  const c=getCands().find(x=>x.id===aiCandId);
+  if(!c) return;
+  const msg=document.getElementById('aiEditBox').value.trim();
+  if(!msg){alert('Edite ou gere uma mensagem primeiro.');return;}
+  const ph='55'+c.phone.replace(/\D/g,'');
+  window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+// Inicializa banner do aviso salvo pelo admin
+renderNoticeBanner();
+</script>
+</body>
+</html>
